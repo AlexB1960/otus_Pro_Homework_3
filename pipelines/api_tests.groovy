@@ -24,6 +24,14 @@ timeout(120) {
              stage("Checkout") {
                  checkout scm  //стягиваем проект
              }
+             stage("Check Ansible") {
+                 sh '''
+        echo "PATH: $PATH"
+        which ansible-playbook || echo "ansible-playbook NOT FOUND"
+        command -v ansible-playbook && ansible-playbook --version || echo "Ansible not installed"
+    '''
+             }
+             
              stage("Running api-tests") {
                  //sh "pwd"
                  //sh "ls -la"
